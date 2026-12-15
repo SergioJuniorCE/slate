@@ -6,6 +6,7 @@
 
 **A tiny native UI toolkit for Windows — C++20, Win32 + GDI, header-only, no runtime, headless-first.**
 
+[![CI](https://github.com/SergioJuniorCE/slate/actions/workflows/ci.yml/badge.svg)](https://github.com/SergioJuniorCE/slate/actions/workflows/ci.yml)
 [![Windows 10 | 11 x64](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows11&logoColor=white)](#requirements)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)](#quickstart)
 [![Header-only](https://img.shields.io/badge/header--only-no%20DLL-2b2b2b)](#headers)
