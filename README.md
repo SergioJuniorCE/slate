@@ -14,7 +14,7 @@
 
 </div>
 
-Slate is the reusable GUI layer extracted from [NanoCast for Windows](https://github.com/SergioJuniorCE/nanocast-win) (a native Windows launcher and port of Tinycast). It gives small native Windows apps a dark, polished look without Electron, Qt, .NET, or a UI framework runtime: seven header files, the static CRT, a dark theme, owner-drawn Win32 controls, and a headless renderer that lets coding agents check their own UI work without touching the desktop.
+Slate is the reusable GUI layer extracted from [NanoCast for Windows](https://github.com/SergioJuniorCE/nanocast) (a native Windows launcher and port of Tinycast). It gives small native Windows apps a dark, polished look without Electron, Qt, .NET, or a UI framework runtime: seven header files, the static CRT, a dark theme, owner-drawn Win32 controls, and a headless renderer that lets coding agents check their own UI work without touching the desktop.
 
 The image above was rendered by `slate-demo --snap docs/demo.png` with **no window on screen**.
 
