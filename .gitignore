@@ -1,8 +1,8 @@
 build/
+examples/*/build/
 *.obj
 *.exe
 *.pdb
 *.ilk
-*.bmp
-*.png
-!docs/*.png
+*.res
+
