@@ -24,6 +24,8 @@
 #include "gridtile.h"
 #include "shot.h"
 #include "elements.h"
+#include "hotkey.h"
+#include "tray.h"
 
 #pragma comment(lib, "user32")
 #pragma comment(lib, "shell32")
@@ -316,6 +318,26 @@ bool verify(const Demo& d, const shot::Surface& img, int W, int H) {
     elements::Element probe;
     probe.key = L"a\"b";
     expect(elements::toJson({probe}).find("a\\\"b") != std::string::npos, L"elements::toJson escape");
+    auto key = hotkey::parse(L"Ctrl+Alt+Space");
+    expect(key && key->mods == (MOD_CONTROL | MOD_ALT) && key->vk == VK_SPACE, L"hotkey::parse named key");
+    key = hotkey::parse(L"shift+F5");
+    expect(key && key->mods == MOD_SHIFT && key->vk == VK_F5, L"hotkey::parse function key");
+    key = hotkey::parse(L"Ctrl+a");
+    expect(key && key->mods == MOD_CONTROL && key->vk == 'A', L"hotkey::parse letter");
+    expect(!hotkey::parse(L"Ctrl+Alt") && !hotkey::parse(L"A+B") && !hotkey::parse(L""), L"hotkey::parse rejects");
+    std::vector<tray::MenuItem> menuItems = {
+        {1, L"Start at login", true, true},
+        {0, nullptr},
+        {2, L"Settings...", false, true},
+        {3, L"Quit", false, false},
+    };
+    HMENU menu = tray::buildMenu(menuItems);
+    expect(menu && GetMenuItemCount(menu) == 4, L"tray::buildMenu count");
+    expect(menu && (GetMenuState(menu, 0, MF_BYPOSITION) & MF_CHECKED), L"tray::buildMenu checked");
+    expect(menu && (GetMenuState(menu, 1, MF_BYPOSITION) & MF_SEPARATOR), L"tray::buildMenu separator");
+    expect(menu && (GetMenuState(menu, 3, MF_BYPOSITION) & MF_GRAYED), L"tray::buildMenu disabled");
+    if (menu) DestroyMenu(menu);
+    expect(tray::taskbarCreated() != 0, L"tray::taskbarCreated");
     return ok;
 }
 

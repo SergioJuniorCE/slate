@@ -11,6 +11,8 @@ Slate is a header-only Win32 + GDI control layer for small native Windows apps: 
 - **`listview.h`** — pure scrolling and section layout math (`groupBySection`, `clampScroll`, `reveal`, `wrap`, `layoutSlots`, `hitSlot`, ...).
 - **`shot.h`** — offscreen screenshots: `shot::Surface` (32bpp top-down DIB section + memory DC, `pixel()`, `flush()`) and `shot::save`/`savePng`/`saveBmp` through Windows Imaging Component (WIC).
 - **`elements.h`** — flat `Element { key, role, label, text, rect, state }` list, `contains`/`overlaps`/`clipped` rect helpers and `toJson`/`writeJson`.
+- **`hotkey.h`** — `parse` hotkey text (`Ctrl+Alt+Space`) into `RegisterHotKey` modifiers + virtual key, plus `bind`/`unbind` for `WM_HOTKEY` ids.
+- **`tray.h`** — tray icon `add`/`modify`/`remove`, `balloon`, `taskbarCreated` message and popup-menu `buildMenu`/`showMenu`.
 
 All headers are header-only, `/W4` clean and allocate nothing while idle: canvases and temporary fonts live only for the paint that needs them.
 
@@ -75,7 +77,7 @@ elements::writeJson(L"out.json", items);
 
 ## What stays app-side
 
-NanoCast's command/search/extension/clipboard logic, the borderless acrylic palette shell, tray icon, global hotkeys, Ctrl+K actions popover and extension protocol stay in NanoCast's `src/`. Apps bring their own state, layout, fonts, window classes, event handling and persistence; Slate only paints and wires the standard Win32 controls.
+NanoCast's command/search/extension/clipboard logic, the borderless acrylic palette shell, Ctrl+K actions popover and extension protocol stay in NanoCast's `src/`. Apps bring their own state, layout, fonts, window classes, event handling and persistence, plus tray/hotkey behavior and registration policy. Slate only paints and wires the standard Win32 controls and provides small tray/hotkey helpers.
 
 ## Demo
 

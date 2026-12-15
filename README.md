@@ -15,7 +15,7 @@
 
 </div>
 
-Slate is the reusable GUI layer extracted from [NanoCast for Windows](https://github.com/SergioJuniorCE/nanocast) (a native Windows launcher and port of Tinycast). It gives small native Windows apps a dark, polished look without Electron, Qt, .NET, or a UI framework runtime: seven header files, the static CRT, a dark theme, owner-drawn Win32 controls, and a headless renderer that lets coding agents check their own UI work without touching the desktop.
+Slate is the reusable GUI layer extracted from [NanoCast for Windows](https://github.com/SergioJuniorCE/nanocast) (a native Windows launcher and port of Tinycast). It gives small native Windows apps a dark, polished look without Electron, Qt, .NET, or a UI framework runtime: nine header files, the static CRT, a dark theme, owner-drawn Win32 controls, and a headless renderer that lets coding agents check their own UI work without touching the desktop.
 
 The image above was rendered by `slate-demo --snap docs/demo.png` with **no window on screen**.
 
@@ -30,6 +30,8 @@ The image above was rendered by `slate-demo --snap docs/demo.png` with **no wind
 | `slate/listview.h` | Pure scrolling, section grouping, reveal, wrap and hit-slot math |
 | `slate/shot.h` | Offscreen `shot::Surface` (32bpp top-down DIB + memory DC), pixel reads, PNG/BMP save through WIC |
 | `slate/elements.h` | Flat `Element { key, role, label, text, rect, state }` list, rect helpers (`contains`/`overlaps`/`clipped`) and JSON writer for `--tree` |
+| `slate/hotkey.h` | Parses hotkey text like `Ctrl+Alt+Space` into `RegisterHotKey` modifiers + virtual key, and binds/unbinds `WM_HOTKEY` ids |
+| `slate/tray.h` | Tray icon add/modify/remove, info balloon, taskbar-recreated message and popup-menu helpers |
 
 All headers are header-only, `/W4`-clean, and allocate nothing while idle: canvases and temporary fonts live only for the paint that needs them. Controls stay real Win32 controls, so focus, Tab order, mnemonics and screen readers keep working.
 
@@ -88,7 +90,7 @@ slate-demo.exe --self-test
 
 How it works: real Win32 controls are created inside a hidden owner window that is **never shown**, their paint routines draw into the memory DC, and the full scene is painted through the same `ui::Canvas` / `gridtile::paintGridTile` code as a visible window. The CLI convention (named scenes, `--snap`, `--tree`, `--scale`, `--settle`) follows the headless-first pattern popularized by [OpenCode's Rune](https://github.com/anomalyco/rune): agents verify the app itself instead of mocking it.
 
-What stays app-side: window shells (borderless acrylic palette, tray icon, global hotkeys, popovers), app state, layout, fonts, event handling and persistence. Slate paints and wires the standard Win32 controls; apps bring the rest.
+What stays app-side: window shells (borderless acrylic palette, popovers), tray/hotkey behavior and registration policy, app state, layout, fonts, event handling and persistence. Slate paints and wires the standard Win32 controls and provides small tray/hotkey helpers; apps bring the rest.
 
 ## Repository layout
 
