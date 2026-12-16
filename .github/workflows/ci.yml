@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build demo and run self-test
+        shell: cmd
+        run: call examples\slate-demo\build.bat
+      - name: Render headless scenes
+        shell: cmd
+        run: |
+          examples\slate-demo\build\slate-demo.exe --scene main --snap examples\slate-demo\build\main.png --tree examples\slate-demo\build\main.json --settle || exit /b 1
+          examples\slate-demo\build\slate-demo.exe --scene compact --snap examples\slate-demo\build\compact.png --tree examples\slate-demo\build\compact.json --scale 2 || exit /b 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slate-demo-headless
+          path: |
+            examples/slate-demo/build/*.png
+            examples/slate-demo/build/*.json
