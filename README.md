@@ -4,7 +4,7 @@
 
 # Slate
 
-**A tiny native UI toolkit for Windows — C++20, Win32 + GDI, header-only, no runtime, headless-first.**
+**Header-only C++20 native UI for Windows (Win32 + GDI) and a Linux launcher palette (GTK4).**
 
 [![CI](https://github.com/SergioJuniorCE/slate/actions/workflows/ci.yml/badge.svg)](https://github.com/SergioJuniorCE/slate/actions/workflows/ci.yml)
 [![Windows 10 | 11 x64](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows11&logoColor=white)](#requirements)
@@ -18,6 +18,10 @@
 Slate is the reusable GUI layer extracted from [NanoCast for Windows](https://github.com/SergioJuniorCE/nanocast) (a native Windows launcher and port of Tinycast). It gives small native Windows apps a dark, polished look without Electron, Qt, .NET, or a UI framework runtime: nine header files, the static CRT, a dark theme, owner-drawn Win32 controls, and a headless renderer that lets coding agents check their own UI work without touching the desktop.
 
 The image above was rendered by `slate-demo --snap docs/demo.png` with **no window on screen**.
+
+## Linux launcher palette
+
+Use [`slate/gtk/palette.h`](slate/gtk/palette.h) for a searchable GTK4 window with icon rows, keyboard navigation and mouse activation. See the [Linux build, API and tests](examples/gtk-palette/README.md). The remaining sections cover Windows.
 
 ## Headers
 
@@ -97,6 +101,7 @@ What stays app-side: window shells (borderless acrylic palette, popovers), tray/
 ```
 slate/                 the header-only framework
 examples/slate-demo/   standalone demo app + build.bat
+examples/gtk-palette/  Linux launcher demo and X11 tests
 docs/                  headless-rendered screenshots
 LICENSE                AGPL-3.0
 ```

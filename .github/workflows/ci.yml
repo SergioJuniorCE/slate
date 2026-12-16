@@ -6,6 +6,14 @@ on:
   pull_request:
 
 jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev xvfb xauth xdotool
+      - run: g++ -std=c++20 -Wall -Wextra -Werror -Islate examples/gtk-palette/main.cpp $(pkg-config --cflags --libs gtk4) -o /tmp/slate-palette
+      - run: xvfb-run -a sh examples/gtk-palette/test.sh /tmp/slate-palette
+
   windows:
     runs-on: windows-latest
     steps:
